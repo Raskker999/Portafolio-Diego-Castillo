@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réinitialisation d’usine d’un PC – Portfolio BTS SIO 2027</title>
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body id="top">
+<header class="site-header">
+<nav class="nav" aria-label="Navigation principale">
+<a class="brand" href="index.html">Portfolio BTS SIO <span>2027</span></a>
+<button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<ul class="menu">
+<li><a href="index.html">Accueil</a></li>
+<li><a href="entreprise.html">Entreprise</a></li>
+<li><a href="e5.html" aria-current="page">Épreuve E5</a></li>
+<li><a href="veille.html">Veille technologique</a></li>
+<li><a href="e6.html">Épreuve E6</a></li>
+</ul>
+</nav>
+</header>
+<div class="proj-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="e5.html">Épreuve E5</a> <span aria-hidden="true">›</span> <a href="e5.html#professionnel">Réalisations professionnelles</a></nav>
+    <span class="proj-kicker">Réalisation 05 · Novembre 2026</span>
+    <h1>Réinitialisation d’usine d’un PC avant réutilisation ou recyclage</h1>
+    <p>Procédure supervisée et traçable pour effacer un ordinateur portable Windows 11 après le départ d’un collaborateur, avant sa réattribution, sa mise en réserve ou son recyclage.</p>
+  </div>
+</div>
+<main>
+<section class="section">
+  <div class="wrap proj-layout">
+    <article class="proj-body">
+      <section class="proj-sec" id="contexte">
+        <h2><span class="proj-num">01</span>Contexte</h2>
+        <p>Lorsqu’un collaborateur quitte l’entreprise, son ordinateur portable est réattribué à un autre collaborateur, mis en réserve en attendant un nouvel arrivant ou, s’il n’est plus utilisé, confié à une filière de recyclage. Avant cela, il contient encore les comptes professionnels, les données de navigation et les fichiers de l’ancien utilisateur.</p>
+        <p>Aucune procédure ne décrivait cette remise à zéro et aucune preuve n’était conservée. Les postes sont sous Windows 11 Famille, sans Active Directory ni outil de gestion centralisée.</p>
+      </section>
+      <section class="proj-sec" id="besoin">
+        <h2><span class="proj-num">02</span>Expression du besoin</h2>
+        <ul class="check-list">
+          <li>effacer les fichiers et les comptes de l’ancien collaborateur de façon qu’ils ne puissent pas être récupérés facilement ;</li>
+          <li>une opération réalisable par une personne <strong>sans connaissances informatiques</strong>, sans ligne de commande ;</li>
+          <li>une solution intégrée à Windows, <strong>sans logiciel ni licence supplémentaire</strong> ;</li>
+          <li>une <strong>traçabilité</strong> complète : supervision par un collègue, checklist signée, captures et vidéo.</li>
+        </ul>
+        <p><strong>Étude des solutions.</strong> Quatre solutions ont été comparées :</p>
+        <div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Solution</th><th>Points forts</th><th>Points faibles</th></tr></thead>
+          <tbody>
+            <tr><td>« Réinitialiser ce PC » sans nettoyage</td><td>Rapide, intégré à Windows</td><td>Fichiers supprimés encore récupérables</td></tr>
+            <tr class="is-chosen"><td>« Réinitialiser ce PC » avec nettoyage du lecteur</td><td>Gratuit, intégré, sans ligne de commande ; disque réécrit</td><td>Une à plusieurs heures ; effacement non certifié</td></tr>
+            <tr><td>Réinstallation depuis une clé USB</td><td>Système neuf, disque reformaté</td><td>Trop technique pour un non-technicien</td></tr>
+            <tr><td>Logiciel d’effacement certifié</td><td>Certificat d’effacement</td><td>Payant, réinstallation nécessaire, disproportionné</td></tr>
+          </tbody></table></div>
+      </section>
+      <section class="proj-sec" id="solution">
+        <h2><span class="proj-num">03</span>Solution et mise en œuvre</h2>
+        <p>La procédure est réalisée par un opérateur, sous la supervision d’un collègue qui remplit la checklist, prend les captures et filme l’étape de réinitialisation. Elle se déroule en cinq étapes :</p><ol class="steps"><li><strong>A – Relever les informations du PC</strong><p>Caractéristiques, nom de l’appareil et numéro de série relevés dans Paramètres > Système > Informations système (ou sur l’étiquette sous l’ordinateur), puis capture d’écran.</p></li><li><strong>B – Supprimer le compte Google de Chrome</strong><p>Les profils étant gérés par Google Workspace, ils sont supprimés depuis « Gérer les profils Chrome », ce qui efface aussi l’historique, les mots de passe et les cookies.</p></li><li><strong>C – Désactiver le chiffrement de l’appareil</strong><p>Si l’option existe, le chiffrement est désactivé et le déchiffrement doit être terminé avant de continuer.</p></li><li><strong>D – Réinitialiser avec nettoyage du lecteur</strong><p>« Supprimer tout », « Réinstallation locale », puis « Modifier les paramètres » pour passer « Nettoyer les données ? » sur Oui : le disque est réécrit. Cette étape est filmée.</p></li><li><strong>E – Vérifier et clôturer</strong><p>Écran de configuration « Est-ce le bon pays ou la bonne région ? » photographié, checklist signée, preuves archivées et inventaire mis à jour : « Disponible », « En réserve » ou « Recyclé ».</p></li></ol>
+        <div class="compare "><div class="compare-col"><span class="compare-tag is-before">Par défaut</span><figure class="shot "><a href="images/e5/reset-nettoyage-non.jpg" data-lightbox><img src="images/e5/reset-nettoyage-non.jpg" alt="Nettoyer les données : Non (réglage par défaut de Windows)" loading="lazy"></a><figcaption>Nettoyer les données : Non (réglage par défaut de Windows)</figcaption></figure></div><div class="compare-col"><span class="compare-tag is-after">Procédure</span><figure class="shot "><a href="images/e5/reset-nettoyage-oui.jpg" data-lightbox><img src="images/e5/reset-nettoyage-oui.jpg" alt="Nettoyer les données : Oui (disque réécrit)" loading="lazy"></a><figcaption>Nettoyer les données : Oui (disque réécrit)</figcaption></figure></div></div>
+      </section>
+      <section class="proj-sec" id="resultats">
+        <h2><span class="proj-num">04</span>Tests et résultats</h2>
+        <div class="kpis"><div class="kpi"><span class="kpi-val">4</span><span class="kpi-lbl">solutions comparées</span></div><div class="kpi"><span class="kpi-val">0 €</span><span class="kpi-lbl">de logiciel ou de licence</span></div><div class="kpi"><span class="kpi-val">4</span><span class="kpi-lbl">incidents diagnostiqués et documentés</span></div><div class="kpi"><span class="kpi-val">3</span><span class="kpi-lbl">documents livrés</span></div></div>
+        <p><strong>Tests.</strong> La procédure a été déroulée de bout en bout sur un ordinateur portable de l’entreprise (Lenovo IdeaPad 3, Windows 11 Famille 25H2), de la collecte des informations jusqu’à l’écran de configuration de Windows.</p>
+        <p><strong>Incidents résolus.</strong> Quatre difficultés ont été documentées avec leur symptôme, leur cause et leur solution, par exemple :</p>
+        <ul class="check-list is-arrow">
+          <li>nettoyage du lecteur désactivé par défaut, et texte de l’option qui décrit le choix en cours : passage obligatoire par « Modifier les paramètres », contrôlé par la checklist et la vidéo ;</li>
+          <li>numéro de série habituellement obtenu en PowerShell : relevé dans Informations système ou sur l’étiquette de l’ordinateur ;</li>
+          <li>compte Microsoft impossible à retirer car il ouvre la session : effacé par « Supprimer tout », l’étape a été retirée.</li>
+        </ul>
+        <p><strong>Protection des données.</strong> Les fichiers de l’ancien collaborateur ne sont jamais consultés, la vidéo ne montre que l’écran et les preuves sont rangées dans un dossier réservé au support informatique. La durée de conservation des preuves reste à valider avec le DPO.</p>
+      </section>
+      <section class="proj-sec" id="limites">
+        <h2><span class="proj-num">05</span>Limites et perspectives</h2>
+        <ul class="check-list is-arrow">
+          <li>Le nettoyage de Windows vise le grand public : il ne produit pas de certificat d’effacement conforme aux normes des administrations et de l’industrie. Ce niveau suffit pour un poste réutilisé en interne ou recyclé.</li>
+          <li>L’opération dure d’une à plusieurs heures selon la quantité de données sur le disque.</li>
+          <li>Perspectives : tester la procédure sur les autres modèles du parc et automatiser la réinitialisation à distance si une solution de gestion du parc (MDM) est déployée.</li>
+        </ul>
+      </section>
+      <section class="proj-sec" id="competences">
+        <h2><span class="proj-num">06</span>Compétences mobilisées</h2>
+        <ul class="comp-list"><li><strong>Gérer le patrimoine informatique</strong><span>Réattribution, mise en réserve et fin de vie des postes ; mise à jour de l’inventaire du parc.</span></li><li><strong>Mettre à disposition des utilisateurs un service informatique</strong><span>Poste remis dans un état neuf pour un nouvel utilisateur ; documents adaptés à des utilisateurs non techniciens.</span></li><li><strong>Protéger les données à caractère personnel</strong><span>Effacement du disque, suppression des profils Chrome, preuves limitées au strict nécessaire.</span></li><li><strong>Travailler en mode projet</strong><span>Comparaison de solutions, justification du choix, tests et rédaction de trois documents.</span></li></ul>
+      </section>
+      <section class="proj-sec" id="preuves">
+        <h2><span class="proj-num">07</span>Preuves</h2>
+        <div class="doc-preview">
+          <div><strong>Documentation technique complète</strong><span>22 pages · version 1.1</span></div>
+          <a class="btn-blue" href="Documents/documentation-reinitialisation.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a>
+        </div>
+        <div class="gallery g2"><figure class="shot "><a href="images/e5/reset-infos.jpg" data-lightbox><img src="images/e5/reset-infos.jpg" alt="Informations système relevées avant l’opération (identifiants masqués)" loading="lazy"></a><figcaption>Informations système relevées avant l’opération (identifiants masqués)</figcaption></figure><figure class="shot "><a href="images/e5/reset-chrome.jpg" data-lightbox><img src="images/e5/reset-chrome.jpg" alt="Suppression du profil Chrome géré par Google Workspace" loading="lazy"></a><figcaption>Suppression du profil Chrome géré par Google Workspace</figcaption></figure><figure class="shot "><a href="images/e5/reset-chiffrement.jpg" data-lightbox><img src="images/e5/reset-chiffrement.jpg" alt="Chiffrement de l’appareil désactivé" loading="lazy"></a><figcaption>Chiffrement de l’appareil désactivé</figcaption></figure><figure class="shot "><a href="images/e5/reset-pret.jpg" data-lightbox><img src="images/e5/reset-pret.jpg" alt="Récapitulatif avant la réinitialisation" loading="lazy"></a><figcaption>Récapitulatif avant la réinitialisation</figcaption></figure></div>
+      </section>
+    </article>
+    <aside class="proj-aside">
+      <div class="aside-card">
+        <h3>Fiche projet</h3>
+        <dl class="aside-facts"><dt>Type</dt><dd>Réalisation en milieu professionnel</dd><dt>Entreprise</dt><dd>Bobochic Paris</dd><dt>Période</dt><dd>Novembre 2026</dd><dt>Environnement</dt><dd>Windows 11 Famille 25H2 ; Lenovo IdeaPad 3</dd><dt>Outils</dt><dd>Réinitialiser ce PC (Windows) ; Google Chrome</dd></dl>
+        <h4>Compétences</h4>
+        <ul class="tags tags-col"><li>Gérer le patrimoine informatique</li><li class="t-green">Mettre à disposition des utilisateurs un service informatique</li><li>Protéger les données à caractère personnel</li><li>Travailler en mode projet</li></ul>
+        <h4>Documents</h4><a class="doc-btn" href="Documents/documentation-reinitialisation.pdf" target="_blank" rel="noopener"><span aria-hidden="true">PDF</span>Documentation technique</a><a class="doc-btn" href="Documents/procedure-reinitialisation.pdf" target="_blank" rel="noopener"><span aria-hidden="true">PDF</span>Procédure opérateur</a><a class="doc-btn" href="Documents/checklist-reinitialisation.pdf" target="_blank" rel="noopener"><span aria-hidden="true">PDF</span>Checklist de réinitialisation</a>
+      </div>
+      <nav class="aside-toc" aria-label="Sommaire"><h4>Sommaire</h4><ol><li><a href="#contexte">Contexte</a></li><li><a href="#besoin">Expression du besoin</a></li><li><a href="#solution">Solution et mise en œuvre</a></li><li><a href="#resultats">Tests et résultats</a></li><li><a href="#limites">Limites et perspectives</a></li><li><a href="#competences">Compétences mobilisées</a></li><li><a href="#preuves">Preuves</a></li></ol></nav>
+    </aside>
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap"><nav class="proj-pager" aria-label="Autres réalisations"><a class="pager-prev" href="projet-archivage.html"><small>← Réalisation précédente</small><strong>Archivage de la messagerie d’un collaborateur sortant</strong></a><a class="pager-back" href="e5.html#professionnel">Toutes les réalisations</a><span></span></nav></div>
+</section>
+</main>
+<footer class="site-footer"><p>&copy; Diego Castillo – Portfolio BTS SIO 2027</p><p><a href="https://www.linkedin.com/in/diego-alberto-castillo-dc1997/" target="_blank" rel="noopener">LinkedIn</a></p></footer>
+<a class="totop" href="#top" aria-label="Retour en haut">↑</a>
+<script src="script.js"></script>
+</body>
+</html>
