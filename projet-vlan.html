@@ -23,9 +23,9 @@
 <div class="proj-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Fil d’Ariane"><a href="e6.html">Épreuve E6</a> <span aria-hidden="true">›</span> <a href="e6.html#realisations">Réalisations</a></nav>
-    <span class="proj-kicker">Réalisation E6 – 01 · En préparation</span>
-    <h1>Segmentation du réseau en VLAN et déploiement d’une Cloud Gateway UniFi</h1>
-    <p>Restructuration du réseau du siège pour isoler les services sensibles, maîtriser les flux entre segments et centraliser la gestion des bornes Wi-Fi.</p>
+    <span class="proj-kicker">Réalisation E6 – 01 · Fiche descriptive disponible</span>
+    <h1>Segmentation du réseau en VLAN avec routage inter-VLAN, filtrage des flux et Wi-Fi multi-SSID</h1>
+    <p>Projet réel du siège de Bobochic Paris, prévu sur une UniFi Cloud Gateway Ultra, et reproduit sur une maquette Cisco pour être démontré lors de l’épreuve pratique.</p>
   </div>
 </div>
 <main>
@@ -41,7 +41,7 @@
           <tr><td>Switch Cisco Catalyst 2960-S PoE+ (48 ports)</td><td>Commutation filaire, protégé par un mot de passe non documenté</td></tr>
           <tr><td>4 bornes UniFi (3 AC LR, 1 AC SHD)</td><td>Diffusion Wi-Fi 5, réglages radio optimisés (réalisation E5 n°03)</td></tr>
           <tr><td>NAS Synology</td><td>Stockage de fichiers et hébergement du contrôleur UniFi Network dans un conteneur Docker</td></tr>
-          <tr><td>UniFi Cloud Gateway Ultra</td><td>Nouvelle passerelle destinée à gérer le réseau interne (VLAN, pare-feu, contrôleur)</td></tr>
+          <tr><td>UniFi Cloud Gateway Ultra</td><td>Passerelle retenue pour la production, destinée à gérer le réseau interne (VLAN, pare-feu, contrôleur)</td></tr>
           </tbody></table></div>
       </section>
       <section class="proj-sec" id="besoin">
@@ -58,6 +58,7 @@
           <li><strong>Livebox sans mode bridge</strong> : confirmé par le support Orange Pro, l’ONT est intégré à la box. La Cloud Gateway Ultra sera donc placée en cascade (double NAT), avec une règle DMZ sur la Livebox.</li>
           <li><strong>Switch Cisco verrouillé</strong> : mot de passe d’origine inconnue. Une procédure de récupération (bootloader via le bouton MODE, contournement du fichier de configuration) permettra de retrouver l’accès sans perdre la configuration existante.</li>
           <li><strong>Interruption de service</strong> : la bascule devra se faire en une seule session, en dehors des heures de présence du personnel.</li>
+          <li><strong>Épreuve E6</strong> : la réalisation doit être reproduite et démontrée dans un environnement contrôlé, avec un routeur et un switch Cisco. La solution est donc maquettée sur du matériel Cisco, dont le routeur assure les fonctions de la Cloud Gateway Ultra.</li>
         </ul>
       </section>
       <section class="proj-sec" id="conception">
@@ -92,47 +93,75 @@
           <li>réflecteur mDNS entre les VLAN Corporatif et Imprimantes pour conserver la découverte automatique des imprimantes ;</li>
           <li>ordinateur portable de secours préconfiguré et procédure d’accès d’urgence documentée.</li>
         </ul>
+        <p><strong>Matrice de flux.</strong></p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Flux</th><th>Règle</th></tr></thead><tbody>
+          <tr><td>VLAN sensibles (20 à 50) ↔ autres VLAN sensibles</td><td>Refusé</td></tr>
+          <tr><td>Corporatif → VLAN sensibles</td><td>Refusé</td></tr>
+          <tr><td>Corporatif → Serveurs</td><td>Autorisé uniquement vers les ports d’administration du NAS (TCP 5000/5001)</td></tr>
+          <tr><td>VLAN utilisateurs → Imprimantes</td><td>Autorisé uniquement vers les ports d’impression (TCP 9100, 631)</td></tr>
+          <tr><td>Invités → réseaux internes</td><td>Refusé : accès à Internet uniquement</td></tr>
+          <tr><td>Gestion (routeur, switch, bornes)</td><td>Accessible uniquement depuis le poste administrateur</td></tr>
+          <tr><td>Toutes les VLAN → Internet</td><td>Autorisé (NAT)</td></tr>
+        </tbody></table></div>
       </section>
-      <section class="proj-sec" id="miseenoeuvre">
-        <h2><span class="proj-num">04</span>Mise en œuvre prévue</h2>
-        <ol class="steps"><li><strong>Récupérer l’accès au switch Cisco</strong><p>Procédure de récupération du mot de passe, puis analyse de la configuration existante (show running-config).</p></li><li><strong>Préparer un repli</strong><p>Réserver une plage de ports libres pour la nouvelle configuration et conserver les ports actuellement utilisés comme solution de repli.</p></li><li><strong>Sauvegarder le contrôleur existant</strong><p>Export complet du contrôleur UniFi Network hébergé dans Docker sur le NAS.</p></li><li><strong>Restaurer sur la Cloud Gateway Ultra</strong><p>Réinitialisation de la passerelle puis restauration de la sauvegarde, pour conserver l’adoption des bornes et leurs réglages radio.</p></li><li><strong>Créer les VLAN et les SSID</strong><p>Recréation des neuf VLAN selon le plan pratique, puis association des SSID.</p></li><li><strong>Configurer le switch</strong><p>Ports trunk vers la passerelle et les bornes, ports access vers le NAS, les imprimantes filaires et les switchs secondaires.</p></li><li><strong>Appliquer les règles de pare-feu</strong><p>Accès au NAS, accès restreint au VLAN Gestion, réflecteur mDNS.</p></li><li><strong>Basculer</strong><p>DMZ de la Livebox vers la passerelle, puis raccordement physique WAN et LAN.</p></li><li><strong>Vérifier</strong><p>Tests d’accès Internet, Wi-Fi par VLAN, NAS, interfaces de gestion et imprimantes avant de valider le déploiement.</p></li></ol>
+      <section class="proj-sec" id="maquette">
+        <h2><span class="proj-num">04</span>Maquette de l’épreuve E6</h2>
+        <p>La maquette reprend le même plan : les <strong>neuf VLAN</strong>, l’adressage en /24 et la matrice de flux. Le routeur Cisco joue le rôle de la Cloud Gateway Ultra ; la borne Wi-Fi diffuse <strong>quatre SSID</strong> (Corporatif, Finances, RH, Invités), suffisants pour démontrer l’association SSID–VLAN et l’isolement des services sensibles.</p>
+        <figure class="shot"><a href="images/e6/schema-maquette.png" data-lightbox><img src="images/e6/schema-maquette.png" alt="Schéma de la maquette : routeur Cisco 1921, switch Cisco 2950G-24, borne Netgear WAX210 et ports par VLAN" loading="lazy"></a><figcaption>Schéma de la maquette : routeur, switch, borne Wi-Fi et répartition des ports par VLAN</figcaption></figure>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Équipement</th><th>Rôle dans la maquette</th></tr></thead><tbody>
+          <tr><td>Routeur Cisco 1921</td><td>Neuf sous-interfaces 802.1Q (routage inter-VLAN), un pool DHCP par VLAN, ACL étendues, NAT/PAT vers le WAN, SSH</td></tr>
+          <tr><td>Switch Cisco Catalyst 2950G-24</td><td>VLAN, ports access par service, trunks vers le routeur et la borne, ports inutilisés en VLAN 999 désactivés, port-security</td></tr>
+          <tr><td>Borne Netgear WAX210 + injecteur PoE TP-Link TL-POE160S</td><td>Quatre SSID, chacun associé à l’identifiant de sa VLAN ; administration en VLAN 90</td></tr>
+          <tr><td>Cisco Packet Tracer</td><td>Maquette préalable pour valider la configuration avant le matériel réel</td></tr>
+        </tbody></table></div>
+        <ol class="steps"><li><strong>Préparer</strong><p>Maquette dans Packet Tracer, puis scripts de configuration commentés et script de réinitialisation pour repartir d’une configuration vierge.</p></li><li><strong>Configurer le switch</strong><p>Récupération de l’accès, création des VLAN, ports access, trunks 802.1Q (VLAN native 99 vers le routeur, 90 vers la borne), sécurisation des ports.</p></li><li><strong>Configurer le routeur</strong><p>Sous-interfaces (passerelles 192.168.X0.1), pools DHCP, ACL selon la matrice de flux, NAT/PAT, SSH v2 et mots de passe chiffrés.</p></li><li><strong>Configurer la borne</strong><p>Quatre SSID WPA2/WPA3 associés aux VLAN 10, 20, 40 et 60.</p></li><li><strong>Tester</strong><p>Dérouler le cahier de recette devant le jury.</p></li></ol>
       </section>
       <section class="proj-sec" id="tests">
-        <h2><span class="proj-num">05</span>Tests et résultats attendus</h2>
+        <h2><span class="proj-num">05</span>Tests prévus</h2>
         <ul class="check-list">
-          <li>chaque SSID attribue une adresse IP dans le sous-réseau de sa VLAN ;</li>
-          <li>un poste d’un service sensible n’atteint pas les autres VLAN sensibles ;</li>
-          <li>le NAS reste administrable depuis le VLAN Corporatif sur les seuls ports autorisés ;</li>
-          <li>les interfaces de gestion ne sont accessibles que depuis le poste administrateur ;</li>
-          <li>les imprimantes restent détectées automatiquement depuis les postes Windows ;</li>
-          <li>les quatre bornes restent adoptées et conservent leurs réglages radio.</li>
+          <li>chaque poste et chaque SSID obtient une adresse dans le sous-réseau de sa VLAN (ipconfig, show ip dhcp binding) ;</li>
+          <li>un poste Finances n’atteint pas le VLAN RH ; un poste Invités n’atteint aucun réseau interne mais accède à Internet ;</li>
+          <li>les accès autorisés et refusés apparaissent dans les compteurs des ACL (show access-lists) ;</li>
+          <li>SSH vers le routeur et le switch possible depuis le poste administrateur et refusé depuis les autres VLAN ;</li>
+          <li>vérifications : show vlan brief, show interfaces trunk, show ip interface brief, show ip nat translations.</li>
         </ul>
-        <div class="gap-box is-info"><strong>Projet en cours de préparation</strong><p>Le plan est finalisé et le matériel est disponible ; la mise en production attend la validation de la direction et la planification d’une intervention hors des heures d’ouverture. Les résultats et les preuves (captures, configurations) seront ajoutés après le déploiement.</p></div>
+        <div class="gap-box is-info"><strong>Maquette en préparation</strong><p>Le matériel de la maquette est réuni. Les scripts de configuration, les captures et le cahier de recette avec les résultats obtenus seront ajoutés à cette page.</p></div>
+      </section>
+      <section class="proj-sec" id="production">
+        <h2><span class="proj-num">06</span>Déploiement en production (Cloud Gateway Ultra)</h2>
+        <p>Chez Bobochic, la solution sera déployée sur la Cloud Gateway Ultra, après validation de la direction et lors d’une intervention hors des heures d’ouverture :</p>
+        <ul class="check-list is-arrow">
+          <li>récupération de l’accès au switch et conservation des ports actuels comme solution de repli ;</li>
+          <li>sauvegarde du contrôleur UniFi hébergé sur le NAS, puis restauration sur la passerelle pour conserver l’adoption des bornes ;</li>
+          <li>création des neuf VLAN et des six SSID, règles de pare-feu et réflecteur mDNS pour les imprimantes ;</li>
+          <li>bascule de la DMZ de la Livebox vers la passerelle (double NAT), puis tests par VLAN avant validation.</li>
+        </ul>
+        <p>Le réflecteur mDNS, la migration du contrôleur UniFi et l’accès VPN WireGuard relèvent de la production et ne sont pas reproduits sur la maquette.</p>
       </section>
       <section class="proj-sec" id="vigilance">
-        <h2><span class="proj-num">06</span>Points de vigilance et évolutions envisagées</h2>
+        <h2><span class="proj-num">07</span>Points de vigilance et évolutions envisagées</h2>
         <ul class="check-list is-arrow">
           <li>Le nombre de SSID (six) consomme du temps d’antenne sur des bornes Wi-Fi 5 ; une alternative à étudier consiste à réduire leur nombre en attribuant les VLAN par mot de passe (PPSK) ou par authentification 802.1X avec RADIUS.</li>
           <li>Le VLAN de gestion impose d’adapter l’adresse de management du switch et la VLAN native des bornes pour ne pas perdre leur adoption pendant la bascule.</li>
           <li>Le serveur VPN WireGuard devra être accessible à travers le double NAT, avec des règles adaptées vers les VLAN autorisées.</li>
-          <li>Une maquette de la segmentation sera réalisée en laboratoire (Packet Tracer et machines virtuelles) avant la mise en production.</li>
+          <li>La maquette Cisco permet de valider le plan d’adressage, les trunks et les règles de filtrage avant la mise en production.</li>
         </ul>
       </section>
       <section class="proj-sec" id="competences">
-        <h2><span class="proj-num">07</span>Compétences mobilisées</h2>
-        <ul class="comp-list"><li><strong>Concevoir une solution d’infrastructure réseau</strong><span>Analyse de l’existant et des contraintes, plan de segmentation en neuf VLAN, dimensionnement VLSM, matrice de flux et règles de pare-feu.</span></li><li><strong>Installer, tester et déployer une solution d’infrastructure réseau</strong><span>Mise en service de la Cloud Gateway Ultra, configuration des VLAN, des SSID et du switch Cisco, tests de bon fonctionnement par segment.</span></li><li><strong>Exploiter, dépanner et superviser une solution d’infrastructure réseau</strong><span>Récupération d’accès au switch, centralisation de la supervision des bornes dans le contrôleur UniFi, procédure de repli en cas d’incident.</span></li></ul>
+        <h2><span class="proj-num">08</span>Compétences mobilisées</h2>
+        <ul class="comp-list"><li><strong>Concevoir une solution d’infrastructure réseau</strong><span>Analyse de l’existant et des contraintes, plan de segmentation en neuf VLAN, dimensionnement VLSM, matrice de flux et règles de pare-feu.</span></li><li><strong>Installer, tester et déployer une solution d’infrastructure réseau</strong><span>Configuration du routeur (sous-interfaces, DHCP, ACL, NAT), du switch Cisco et de la borne multi-SSID ; tests de bon fonctionnement par segment selon le cahier de recette.</span></li><li><strong>Exploiter, dépanner et superviser une solution d’infrastructure réseau</strong><span>Récupération d’accès au switch, sécurisation de l’administration (SSH, VLAN Gestion), vérifications par les commandes show et les compteurs des ACL, procédure de repli.</span></li></ul>
       </section>
     </article>
     <aside class="proj-aside">
       <div class="aside-card">
         <h3>Fiche projet</h3>
-        <dl class="aside-facts"><dt>Type</dt><dd>Réalisation en milieu professionnel</dd><dt>Entreprise</dt><dd>Bobochic Paris – siège de Vincennes</dd><dt>Statut</dt><dd>En préparation</dd><dt>Matériel</dt><dd>UniFi Cloud Gateway Ultra, Cisco Catalyst 2960-S, 4 bornes UniFi, NAS Synology</dd><dt>Outils</dt><dd>UniFi Network, CLI Cisco, PuTTY</dd></dl>
+        <dl class="aside-facts"><dt>Type</dt><dd>Réalisation en milieu professionnel</dd><dt>Entreprise</dt><dd>Bobochic Paris – siège de Vincennes</dd><dt>Statut</dt><dd>Maquette en préparation</dd><dt>Production</dt><dd>UniFi Cloud Gateway Ultra, Cisco Catalyst 2960-S, 4 bornes UniFi, NAS Synology</dd><dt>Maquette</dt><dd>Routeur Cisco 1921, switch Cisco 2950G-24, borne Netgear WAX210</dd><dt>Outils</dt><dd>Cisco IOS, Packet Tracer, PuTTY</dd></dl>
         <h4>Compétences E6</h4>
         <ul class="tags tags-col"><li>Concevoir</li><li class="t-green">Installer, tester, déployer</li><li class="t-orange">Exploiter, dépanner, superviser</li></ul>
         <h4>Documents</h4>
-        <span class="doc-btn is-disabled"><span aria-hidden="true">PDF</span>Fiche descriptive – à venir</span>
+        <a class="doc-btn" href="Documents/fiche-e6-realisation-1.pdf" target="_blank" rel="noopener"><span aria-hidden="true">PDF</span>Fiche descriptive</a>
       </div>
-      <nav class="aside-toc" aria-label="Sommaire"><h4>Sommaire</h4><ol><li><a href="#contexte">Contexte et existant</a></li><li><a href="#besoin">Expression du besoin et contraintes</a></li><li><a href="#conception">Conception de la solution</a></li><li><a href="#miseenoeuvre">Mise en œuvre prévue</a></li><li><a href="#tests">Tests et résultats attendus</a></li><li><a href="#vigilance">Points de vigilance et évolutions envisagées</a></li><li><a href="#competences">Compétences mobilisées</a></li></ol></nav>
+      <nav class="aside-toc" aria-label="Sommaire"><h4>Sommaire</h4><ol><li><a href="#contexte">Contexte et existant</a></li><li><a href="#besoin">Expression du besoin et contraintes</a></li><li><a href="#conception">Conception de la solution</a></li><li><a href="#maquette">Maquette de l’épreuve E6</a></li><li><a href="#tests">Tests prévus</a></li><li><a href="#production">Déploiement en production</a></li><li><a href="#vigilance">Points de vigilance et évolutions envisagées</a></li><li><a href="#competences">Compétences mobilisées</a></li></ol></nav>
     </aside>
   </div>
 </section>

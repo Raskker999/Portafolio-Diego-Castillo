@@ -28,13 +28,13 @@
       <span class="eyebrow">Présentation de l’épreuve</span>
       <h2 class="ent-title">Concevoir, déployer et exploiter une infrastructure</h2>
       <p>L’épreuve E6 s’appuie sur deux réalisations professionnelles qui mobilisent les compétences du bloc « Administration des systèmes et des réseaux ». Chaque réalisation est décrite dans une fiche descriptive et doit pouvoir être présentée et démontrée lors de l’épreuve pratique.</p>
-      <p>Mes réalisations s’appuient sur des projets d’infrastructure de Bobochic Paris, préparés et testés dans mon laboratoire personnel avant leur mise en production.</p>
-      <span class="btn-blue is-disabled" aria-disabled="true">Fiches descriptives – bientôt disponibles</span>
+      <p>Mes réalisations s’appuient sur des projets d’infrastructure réels de Bobochic Paris. Chacun est reproduit sur une maquette, montée et démontrée dans l’environnement contrôlé de l’épreuve.</p>
+      <a class="btn-blue" href="Documents/fiche-e6-realisation-1.pdf" target="_blank" rel="noopener">Fiche descriptive – réalisation 01</a>
     </div>
     <div class="obj-list">
       <div class="obj"><span class="obj-tag">Conception</span><p>Analyse de l’existant et des besoins, choix d’architecture : segmentation VLAN, adressage, pare-feu.</p></div>
-      <div class="obj"><span class="obj-tag">Mise en œuvre</span><p>Déploiement d’une passerelle UniFi Cloud Gateway Ultra, configuration d’un switch Cisco Catalyst et des bornes Wi-Fi.</p></div>
-      <div class="obj"><span class="obj-tag">Exploitation</span><p>Supervision centralisée, tests de bon fonctionnement, sauvegarde et procédures de repli.</p></div>
+      <div class="obj"><span class="obj-tag">Mise en œuvre</span><p>Configuration d’un routeur Cisco (routage inter-VLAN, DHCP, ACL, NAT), d’un switch Cisco Catalyst et d’une borne Wi-Fi multi-SSID.</p></div>
+      <div class="obj"><span class="obj-tag">Exploitation</span><p>Tests de bon fonctionnement, sécurisation de l’administration, dépannage, sauvegarde et procédures de repli.</p></div>
     </div>
   </div>
 </section>
@@ -47,11 +47,11 @@
       <article class="e5-card">
         <div class="e5-card-body">
           <span class="e5-num">Réalisation E6 – 01</span>
-          <h3><a href="projet-vlan.html">Segmentation du réseau en VLAN et déploiement d’une Cloud Gateway UniFi</a></h3>
-          <p>Restructuration du réseau du siège : neuf VLAN, pare-feu inter-segments, isolation des services sensibles et migration du contrôleur UniFi depuis le NAS vers une passerelle dédiée.</p>
-          <ul class="tags"><li>UniFi</li><li class="t-green">Cisco Catalyst</li><li class="t-orange">VLAN / VLSM</li><li>Pare-feu</li></ul>
+          <h3><a href="projet-vlan.html">Segmentation du réseau en VLAN avec routage inter-VLAN, filtrage des flux et Wi-Fi multi-SSID</a></h3>
+          <p>Plan du siège de Bobochic : neuf VLAN, isolation des services sensibles et matrice de flux. Projet prévu sur une Cloud Gateway UniFi et reproduit sur une maquette Cisco pour l’épreuve.</p>
+          <ul class="tags"><li>Cisco IOS</li><li class="t-green">VLAN / 802.1Q</li><li class="t-orange">ACL</li><li>Wi-Fi multi-SSID</li></ul>
         </div>
-        <a class="e5-thumb e5-thumb-lab is-net" href="projet-vlan.html" tabindex="-1" aria-hidden="true"><span>VLAN 10 · 20 · … · 90</span><span class="e5-badge">En préparation</span></a>
+        <a class="e5-thumb e5-thumb-lab is-net" href="projet-vlan.html" tabindex="-1" aria-hidden="true"><span>VLAN 10 · 20 · … · 90</span><span class="e5-badge">Fiche disponible</span></a>
         <div class="e5-card-foot"><a class="e5-link" href="projet-vlan.html">Voir la réalisation <span aria-hidden="true">→</span></a></div>
       </article>
       <article class="e5-card is-upcoming">
@@ -74,7 +74,7 @@
     <p class="lead">Préparer et valider les configurations avant toute mise en production</p>
     <div class="tool-grid">
       <article class="tool-card"><span class="pill is-yes">Disponible</span><h4>Serveur Proxmox</h4><p>Serveur de virtualisation personnel, utilisé pour reproduire les infrastructures et tester les configurations sans risque pour le réseau de l’entreprise.</p></article>
-      <article class="tool-card is-planned"><span class="pill is-plan">Prévu</span><h4>Maquette réseau</h4><p>Reproduction de la segmentation VLAN (Cisco Packet Tracer et machines virtuelles) pour valider le plan d’adressage, les trunks et les règles de pare-feu.</p></article>
+      <article class="tool-card"><span class="pill is-yes">Matériel réuni</span><h4>Maquette réseau</h4><p>Routeur Cisco 1921, switch Cisco 2950G-24 et borne Netgear WAX210, après une première maquette dans Cisco Packet Tracer, pour valider le plan d’adressage, les trunks et les règles de filtrage.</p></article>
       <article class="tool-card is-planned"><span class="pill is-plan">Prévu</span><h4>Sauvegarde virtualisée</h4><p>Solution de sauvegarde en machine virtuelle pour tester les copies planifiées et les restaurations de la réalisation 02.</p></article>
     </div>
   </div>
