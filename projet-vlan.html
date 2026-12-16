@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Segmentation VLAN – maquette Cisco – Portfolio BTS SIO 2027</title>
+<title>Segmentation VLAN – Portfolio BTS SIO 2027</title>
 <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body id="top">
@@ -25,7 +25,7 @@
     <nav class="crumbs" aria-label="Fil d’Ariane"><a href="e6.html">Épreuve E6</a> <span aria-hidden="true">›</span> <a href="e6.html#realisations">Réalisations</a></nav>
     <span class="proj-kicker">Réalisation E6 – 01 · Fiche descriptive disponible</span>
     <h1>Segmentation du réseau en VLAN avec routage inter-VLAN, filtrage des flux et Wi-Fi multi-SSID</h1>
-    <p>Maquette réseau Cisco montée et démontrée lors de l’épreuve pratique : neuf VLAN, routage inter-VLAN, filtrage des flux par ACL et Wi-Fi multi-SSID.</p>
+    <p>Projet réseau Cisco monté et démontré lors de l’épreuve pratique : neuf VLAN, routage inter-VLAN, filtrage des flux par ACL et Wi-Fi multi-SSID.</p>
   </div>
 </div>
 <main>
@@ -34,8 +34,8 @@
     <article class="proj-body">
       <section class="proj-sec" id="contexte">
         <h2><span class="proj-num">01</span>Contexte et objectifs</h2>
-        <p>Cette maquette est adaptée d’un projet de segmentation réseau en cours chez Bobochic Paris. Elle a été adaptée au matériel disponible pour l’épreuve E6 : un routeur Cisco, un switch Cisco et une borne Wi-Fi, dans un environnement contrôlé.</p>
-        <p><strong>Objectifs de la maquette.</strong></p>
+        <p>Ce projet reprend un projet de segmentation réseau en cours chez Bobochic Paris, adapté au matériel disponible pour l’épreuve E6 : un routeur Cisco, un switch Cisco et une borne Wi-Fi, dans un environnement contrôlé.</p>
+        <p><strong>Objectifs du projet.</strong></p>
         <ul class="check-list">
           <li>séparer le réseau en neuf VLAN selon les services et le niveau de sensibilité ;</li>
           <li>assurer le routage inter-VLAN et la distribution des adresses par le routeur ;</li>
@@ -46,12 +46,12 @@
       </section>
       <section class="proj-sec" id="materiel">
         <h2><span class="proj-num">02</span>Matériel et topologie</h2>
-        <figure class="shot"><a href="images/e6/schema-maquette.png" data-lightbox><img src="images/e6/schema-maquette.png" alt="Schéma de la maquette : routeur Cisco 1921, switch Cisco 2950G-24, borne Netgear WAX210 et ports par VLAN" loading="lazy"></a><figcaption>Schéma de la maquette : routeur, switch, borne Wi-Fi et répartition des ports par VLAN</figcaption></figure>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Équipement</th><th>Rôle dans la maquette</th></tr></thead><tbody>
+        <figure class="shot"><a href="images/e6/schema-maquette.png" data-lightbox><img src="images/e6/schema-maquette.png" alt="Schéma du projet : routeur Cisco 1921, switch Cisco 2950G-24, borne Netgear WAX210 et ports par VLAN" loading="lazy"></a><figcaption>Schéma du projet : routeur, switch, borne Wi-Fi et répartition des ports par VLAN</figcaption></figure>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Équipement</th><th>Rôle dans le projet</th></tr></thead><tbody>
           <tr><td>Routeur Cisco 1921</td><td>Neuf sous-interfaces 802.1Q (routage inter-VLAN), un pool DHCP par VLAN, ACL étendues, NAT/PAT vers le WAN, SSH</td></tr>
           <tr><td>Switch Cisco Catalyst 2950G-24</td><td>VLAN, ports access par service, trunks vers le routeur et la borne, ports inutilisés en VLAN 999 désactivés, port-security</td></tr>
           <tr><td>Borne Netgear WAX210 + injecteur PoE TP-Link TL-POE160S</td><td>Quatre SSID, chacun associé à l’identifiant de sa VLAN ; administration en VLAN 90</td></tr>
-          <tr><td>Cisco Packet Tracer</td><td>Maquette préalable pour valider la configuration avant le matériel réel</td></tr>
+          <tr><td>Cisco Packet Tracer</td><td>Simulation préalable pour valider la configuration avant le matériel réel</td></tr>
         </tbody></table></div>
       </section>
       <section class="proj-sec" id="conception">
@@ -87,7 +87,7 @@
       </section>
       <section class="proj-sec" id="maquette">
         <h2><span class="proj-num">04</span>Mise en œuvre</h2>
-        <ol class="steps"><li><strong>Préparer</strong><p>Maquette dans Packet Tracer, puis scripts de configuration commentés et script de réinitialisation pour repartir d’une configuration vierge.</p></li><li><strong>Configurer le switch</strong><p>Création des VLAN, ports access, trunks 802.1Q (VLAN native 99 vers le routeur, 90 vers la borne), sécurisation des ports.</p></li><li><strong>Configurer le routeur</strong><p>Sous-interfaces (passerelles 192.168.X0.1), pools DHCP, ACL selon la matrice de flux, NAT/PAT, SSH v2 et mots de passe chiffrés.</p></li><li><strong>Configurer la borne</strong><p>Quatre SSID WPA2/WPA3 associés aux VLAN 10, 20, 40 et 60.</p></li><li><strong>Tester</strong><p>Dérouler le cahier de recette devant le jury.</p></li></ol>
+        <ol class="steps"><li><strong>Préparer</strong><p>Simulation dans Packet Tracer, puis scripts de configuration commentés et script de réinitialisation pour repartir d’une configuration vierge.</p></li><li><strong>Configurer le switch</strong><p>Création des VLAN, ports access, trunks 802.1Q (VLAN native 99 vers le routeur, 90 vers la borne), sécurisation des ports.</p></li><li><strong>Configurer le routeur</strong><p>Sous-interfaces (passerelles 192.168.X0.1), pools DHCP, ACL selon la matrice de flux, NAT/PAT, SSH v2 et mots de passe chiffrés.</p></li><li><strong>Configurer la borne</strong><p>Quatre SSID WPA2/WPA3 associés aux VLAN 10, 20, 40 et 60.</p></li><li><strong>Tester</strong><p>Dérouler le cahier de recette devant le jury.</p></li></ol>
       </section>
       <section class="proj-sec" id="tests">
         <h2><span class="proj-num">05</span>Tests prévus</h2>
@@ -98,17 +98,17 @@
           <li>SSH vers le routeur et le switch possible depuis le poste administrateur et refusé depuis les autres VLAN ;</li>
           <li>vérifications : show vlan brief, show interfaces trunk, show ip interface brief, show ip nat translations.</li>
         </ul>
-        <div class="gap-box is-info"><strong>Maquette en préparation</strong><p>Le matériel de la maquette est réuni. Les scripts de configuration, les captures et le cahier de recette avec les résultats obtenus seront ajoutés à cette page.</p></div>
+        <div class="gap-box is-info"><strong>Projet en préparation</strong><p>Le matériel du projet est réuni. Les scripts de configuration, les captures et le cahier de recette avec les résultats obtenus seront ajoutés à cette page.</p></div>
       </section>
       <section class="proj-sec" id="competences">
         <h2><span class="proj-num">06</span>Compétences mobilisées</h2>
-        <ul class="comp-list"><li><strong>Concevoir une solution d’infrastructure réseau</strong><span>Plan de segmentation en neuf VLAN, plan d’adressage, matrice de flux et règles de filtrage.</span></li><li><strong>Installer, tester et déployer une solution d’infrastructure réseau</strong><span>Configuration du routeur (sous-interfaces, DHCP, ACL, NAT), du switch Cisco et de la borne multi-SSID ; tests de bon fonctionnement par segment selon le cahier de recette.</span></li><li><strong>Exploiter, dépanner et superviser une solution d’infrastructure réseau</strong><span>Sécurisation de l’administration (SSH, VLAN Gestion), vérifications par les commandes show et les compteurs des ACL, script de réinitialisation de la maquette.</span></li></ul>
+        <ul class="comp-list"><li><strong>Concevoir une solution d’infrastructure réseau</strong><span>Plan de segmentation en neuf VLAN, plan d’adressage, matrice de flux et règles de filtrage.</span></li><li><strong>Installer, tester et déployer une solution d’infrastructure réseau</strong><span>Configuration du routeur (sous-interfaces, DHCP, ACL, NAT), du switch Cisco et de la borne multi-SSID ; tests de bon fonctionnement par segment selon le cahier de recette.</span></li><li><strong>Exploiter, dépanner et superviser une solution d’infrastructure réseau</strong><span>Sécurisation de l’administration (SSH, VLAN Gestion), vérifications par les commandes show et les compteurs des ACL, script de réinitialisation des équipements.</span></li></ul>
       </section>
     </article>
     <aside class="proj-aside">
       <div class="aside-card">
         <h3>Fiche projet</h3>
-        <dl class="aside-facts"><dt>Type</dt><dd>Maquette adaptée d’un projet en entreprise</dd><dt>Projet d’origine</dt><dd>Bobochic Paris (projet en cours)</dd><dt>Statut</dt><dd>Maquette en préparation</dd><dt>Matériel</dt><dd>Routeur Cisco 1921, switch Cisco 2950G-24, borne Netgear WAX210</dd><dt>Outils</dt><dd>Cisco IOS, Packet Tracer, PuTTY</dd></dl>
+        <dl class="aside-facts"><dt>Type</dt><dd>Adaptation d’un projet en entreprise</dd><dt>Projet d’origine</dt><dd>Bobochic Paris (projet en cours)</dd><dt>Statut</dt><dd>En préparation</dd><dt>Matériel</dt><dd>Routeur Cisco 1921, switch Cisco 2950G-24, borne Netgear WAX210</dd><dt>Outils</dt><dd>Cisco IOS, Packet Tracer, PuTTY</dd></dl>
         <h4>Compétences E6</h4>
         <ul class="tags tags-col"><li>Concevoir</li><li class="t-green">Installer, tester, déployer</li><li class="t-orange">Exploiter, dépanner, superviser</li></ul>
         <h4>Documents</h4>
