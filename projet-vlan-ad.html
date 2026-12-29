@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLAN, inter-VLAN et Active Directory – Portfolio BTS SIO 2027</title>
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body id="top">
+<header class="site-header">
+<nav class="nav" aria-label="Navigation principale">
+<a class="brand" href="index.html">Portfolio BTS SIO <span>2027</span></a>
+<button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<ul class="menu">
+<li><a href="index.html">Accueil</a></li>
+<li><a href="entreprise.html">Entreprise</a></li>
+<li><a href="e5.html" aria-current="page">Épreuve E5</a></li>
+<li><a href="veille.html">Veille technologique</a></li>
+<li><a href="e6.html">Épreuve E6</a></li>
+</ul>
+</nav>
+</header>
+<div class="proj-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="e5.html">Épreuve E5</a> <span aria-hidden="true">›</span> <a href="e5.html#formation">Réalisations en cours de formation</a></nav>
+    <span class="proj-kicker">Réalisation 06 · Novembre – décembre 2026</span>
+    <h1>Segmentation d’un réseau en VLAN, routage inter-VLAN, virtualisation et domaine Active Directory</h1>
+    <p>Projet de groupe réalisé à PSTB sur du matériel Cisco physique : deux VLAN, routage inter-VLAN, DHCP et NAT, un serveur Windows Server 2022 et un poste Windows 11 virtualisés, et un domaine Active Directory.</p>
+  </div>
+</div>
+<main>
+<section class="section">
+  <div class="wrap proj-layout">
+    <article class="proj-body">
+      <section class="proj-sec" id="contexte">
+        <h2><span class="proj-num">01</span>Contexte</h2>
+        <p>Ce projet scolaire a été réalisé en binôme avec Veljko Pavlovic dans le cadre du BTS SIO, option SISR. Il a pour but de mettre en pratique l’administration des VLAN sur du matériel réel, puis d’utiliser le réseau segmenté comme support de services d’infrastructure courants en entreprise.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Membre</th><th>Tâches réalisées</th></tr></thead><tbody>
+          <tr><td><strong>Diego Castillo</strong></td><td>Configuration du switch Cisco Catalyst 2960G (VLAN, trunk, ports d’accès) ; création et configuration de la VM cliente Windows 11 Pro</td></tr>
+          <tr><td>Veljko Pavlovic</td><td>Configuration du routeur Cisco 1921 (WAN, sous-interfaces, DHCP, NAT) ; VM Windows Server 2022 (Active Directory, DNS)</td></tr>
+          <tr><td>En commun</td><td>Câblage, plan d’adressage, tests de connectivité, résolution des problèmes et documentation</td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="proj-sec" id="besoin">
+        <h2><span class="proj-num">02</span>Expression du besoin</h2>
+        <p>La consigne du projet se décompose en quatre étapes :</p>
+        <ul class="check-list">
+          <li>relier un routeur au réseau WAN de l’école et un switch au réseau local, avec un accès Internet partagé (NAT/PAT) ;</li>
+          <li>segmenter le réseau local en deux VLAN (serveurs et clients), avec routage inter-VLAN et DHCP par VLAN ;</li>
+          <li>virtualiser un serveur et un poste client, chacun placé dans son propre VLAN ;</li>
+          <li>créer un domaine Active Directory et organiser l’annuaire (unités d’organisation, groupe, utilisateur).</li>
+        </ul>
+      </section>
+      <section class="proj-sec" id="solution">
+        <h2><span class="proj-num">03</span>Solution et mise en œuvre</h2>
+        <figure class="shot"><a href="images/e5/vlan-ad-topologie.png" data-lightbox><img src="images/e5/vlan-ad-topologie.png" alt="Topologie physique et logique, avec adresses et masques de sous-réseau" loading="lazy"></a><figcaption>Topologie physique et logique, avec adresses et masques de sous-réseau</figcaption></figure>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Élément</th><th>Adresse</th><th>Rôle</th></tr></thead><tbody>
+          <tr><td>Routeur R1 – Gi0/0</td><td><code>10.25.200.10</code> (DHCP)</td><td>WAN de l’école, NAT/PAT</td></tr>
+          <tr><td>R1 – Gi0/1.10 / Gi0/1.20</td><td><code>192.168.10.254</code> / <code>192.168.20.254</code></td><td>Passerelles des VLAN 10 et 20, pools DHCP</td></tr>
+          <tr><td>Switch SW1 – Gi0/24</td><td>Trunk 802.1Q</td><td>VLAN 10 (Gi0/1-5) et VLAN 20 (Gi0/6-10)</td></tr>
+          <tr><td>SRV-DC1 (VLAN 10)</td><td><code>192.168.10.4</code> fixe</td><td>Windows Server 2022, contrôleur du domaine srv1.fr, DNS</td></tr>
+          <tr><td>Client (VLAN 20)</td><td><code>192.168.20.2</code> (DHCP)</td><td>Windows 11 Pro, DNS 192.168.10.4</td></tr>
+        </tbody></table></div>
+        <ol class="steps"><li><strong>Réseau Cisco</strong><p>Routeur en « router-on-a-stick » : une sous-interface 802.1Q par VLAN, un pool DHCP par VLAN et un PAT vers le WAN. Switch : création des VLAN, ports d’accès par plage et trunk limité aux VLAN 10 et 20.</p></li><li><strong>Virtualisation</strong><p>Une VM par PC portable sous VMware Workstation Pro, carte réseau en mode pont pour que chaque VM obtienne une adresse du VLAN de son hôte ; réseau ponté VMnet0 créé et rattaché à l’adaptateur Ethernet relié au switch.</p></li><li><strong>Systèmes</strong><p>Windows Server 2022 (expérience de bureau) et Windows 11 Professionnel, l’édition Famille ne pouvant pas rejoindre un domaine.</p></li><li><strong>Active Directory</strong><p>Rôle AD DS, promotion en contrôleur de domaine d’une nouvelle forêt srv1.fr avec DNS et catalogue global, puis OU Collaborateurs et Groupes, groupe de sécurité Techniciens et utilisateur castillo.</p></li></ol>
+        <div class="gallery g2"><figure class="shot"><a href="images/e5/vlan-ad-routeur.jpg" data-lightbox><img src="images/e5/vlan-ad-routeur.jpg" alt="Routeur Cisco 1921 : console, trunk vers le switch et WAN" loading="lazy"></a><figcaption>Routeur Cisco 1921 : console, trunk vers le switch et WAN</figcaption></figure><figure class="shot"><a href="images/e5/vlan-ad-switch.jpg" data-lightbox><img src="images/e5/vlan-ad-switch.jpg" alt="Switch Catalyst 2960G : serveur sur Gi0/1, client sur Gi0/6, trunk sur Gi0/24" loading="lazy"></a><figcaption>Switch Catalyst 2960G : serveur sur Gi0/1, client sur Gi0/6, trunk sur Gi0/24</figcaption></figure></div>
+      </section>
+      <section class="proj-sec" id="resultats">
+        <h2><span class="proj-num">04</span>Tests et résultats</h2>
+        <div class="kpis"><div class="kpi"><span class="kpi-val">2</span><span class="kpi-lbl">VLAN routés sur matériel physique</span></div><div class="kpi"><span class="kpi-val">11/12</span><span class="kpi-lbl">tests validés</span></div><div class="kpi"><span class="kpi-val">5</span><span class="kpi-lbl">incidents diagnostiqués et résolus</span></div><div class="kpi"><span class="kpi-val">1</span><span class="kpi-lbl">domaine Active Directory créé</span></div></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Test</th><th>Commande</th><th>Résultat obtenu</th><th>Statut</th></tr></thead><tbody><tr><td>VLAN du switch</td><td><code>show vlan brief</code></td><td>Gi0/1-5 en VLAN 10, Gi0/6-10 en VLAN 20</td><td><span class="pill is-yes">Validé</span></td></tr><tr><td>Trunk</td><td><code>show interfaces trunk</code></td><td>Gi0/24 en trunk 802.1Q, VLAN 10 et 20 actifs</td><td><span class="pill is-yes">Validé</span></td></tr><tr><td>DHCP</td><td><code>show ip dhcp binding</code></td><td>192.168.20.2 attribuée à la VM cliente</td><td><span class="pill is-yes">Validé</span></td></tr><tr><td>NAT/PAT</td><td><code>show ip nat translations</code></td><td>Le VLAN 20 sort avec l’adresse 10.25.200.10</td><td><span class="pill is-yes">Validé</span></td></tr><tr><td>Inter-VLAN</td><td><code>ping 192.168.10.4</code></td><td>4/4 réponses, TTL 127 (un saut de routage)</td><td><span class="pill is-yes">Validé</span></td></tr><tr><td>Internet</td><td><code>ping 8.8.8.8</code></td><td>4/4 réponses</td><td><span class="pill is-yes">Validé</span></td></tr><tr><td>DNS du domaine</td><td><code>nslookup srv1.fr</code></td><td>Réponse 192.168.10.4 par SRV-DC1</td><td><span class="pill is-yes">Validé</span></td></tr><tr><td>Annuaire</td><td><code>Console AD</code></td><td>OU, groupe Techniciens et utilisateur castillo créés</td><td><span class="pill is-yes">Validé</span></td></tr><tr><td>Jonction du client</td><td><code>sysdm.cpl / whoami</code></td><td>Non finalisée (voir limites)</td><td><span class="pill is-plan">En suspens</span></td></tr></tbody></table></div>
+        <p><strong>Incidents résolus.</strong> Le travail sur du matériel physique a fait apparaître des difficultés absentes d’un simulateur :</p>
+        <ul class="check-list is-arrow">
+          <li>commandes refusées sur le switch : le 2960G n’a que des ports Gigabit, le script a été réécrit en GigabitEthernet0/x ;</li>
+          <li>VLAN 8 et 9 hérités d’un exercice précédent dans vlan.dat : supprimés avant la configuration ;</li>
+          <li>VM cliente sans adresse en mode pont : réseau VMnet0 absent, créé et rattaché à la bonne carte Ethernet ;</li>
+          <li>DNS du client réglé sur sa propre adresse, puis confusion avec le domaine public srv.fr : DNS corrigé vers SRV-DC1 et domaine vérifié avec nslookup srv1.fr.</li>
+        </ul>
+      </section>
+      <section class="proj-sec" id="limites">
+        <h2><span class="proj-num">05</span>Limites et perspectives</h2>
+        <div class="gap-box is-info"><strong>Point resté en suspens</strong><p>La jonction du poste client au domaine srv1.fr n’a pas pu être finalisée : le poste était encore membre d’un domaine issu d’un essai précédent, et le serveur n’était plus disponible après la séance. La procédure de jonction est décrite dans la documentation.</p></div>
+        <ul class="check-list is-arrow">
+          <li>exclure les adresses fixes du DHCP et distribuer le DNS du contrôleur de domaine dans les pools, ou centraliser le DHCP sur le serveur avec <code>ip helper-address</code> ;</li>
+          <li>sécuriser les équipements : enable secret, SSH, ports inutilisés désactivés, VLAN natif différent du VLAN 1 ;</li>
+          <li>configurer un redirecteur DNS, une zone de recherche inversée et un nom de domaine maîtrisé ;</li>
+          <li>appliquer la méthode AGDLP et de premières stratégies de groupe (GPO).</li>
+        </ul>
+      </section>
+      <section class="proj-sec" id="competences">
+        <h2><span class="proj-num">06</span>Compétences mobilisées</h2>
+        <ul class="comp-list"><li><strong>Travailler en mode projet</strong><span>Travail en binôme, répartition des tâches par équipement, déroulement en quatre phases et documentation commune.</span></li><li><strong>Mettre à disposition des utilisateurs un service informatique</strong><span>Réseau segmenté, accès Internet partagé, adressage DHCP, contrôleur de domaine, DNS et annuaire organisé.</span></li><li><strong>Répondre aux incidents et aux demandes d’assistance et d’évolution</strong><span>Diagnostic et résolution de cinq incidents réseau et système, axes d’amélioration identifiés.</span></li></ul>
+      </section>
+      <section class="proj-sec" id="preuves">
+        <h2><span class="proj-num">07</span>Preuves</h2>
+        <div class="doc-preview">
+          <div><strong>Documentation technique complète</strong><span>29 pages · version 1.1</span></div>
+          <a class="btn-blue" href="Documents/documentation-vlan-ad.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a>
+        </div>
+        <div class="gallery g2"><figure class="shot"><a href="images/e5/vlan-ad-montage.jpg" data-lightbox><img src="images/e5/vlan-ad-montage.jpg" alt="Vue d’ensemble du montage en laboratoire" loading="lazy"></a><figcaption>Vue d’ensemble du montage en laboratoire</figcaption></figure><figure class="shot"><a href="images/e5/vlan-ad-show-vlan.jpg" data-lightbox><img src="images/e5/vlan-ad-show-vlan.jpg" alt="show vlan brief : VLAN 10 et 20 sur le switch" loading="lazy"></a><figcaption>show vlan brief : VLAN 10 et 20 sur le switch</figcaption></figure><figure class="shot"><a href="images/e5/vlan-ad-ping.jpg" data-lightbox><img src="images/e5/vlan-ad-ping.jpg" alt="ping du client vers le serveur : communication entre les VLAN" loading="lazy"></a><figcaption>ping du client vers le serveur : communication entre les VLAN</figcaption></figure><figure class="shot"><a href="images/e5/vlan-ad-tracert.jpg" data-lightbox><img src="images/e5/vlan-ad-tracert.jpg" alt="tracert : passage par la passerelle du VLAN 20" loading="lazy"></a><figcaption>tracert : passage par la passerelle du VLAN 20</figcaption></figure><figure class="shot"><a href="images/e5/vlan-ad-nat.jpg" data-lightbox><img src="images/e5/vlan-ad-nat.jpg" alt="show ip nat translations : PAT vers l’adresse WAN" loading="lazy"></a><figcaption>show ip nat translations : PAT vers l’adresse WAN</figcaption></figure><figure class="shot"><a href="images/e5/vlan-ad-annuaire.jpg" data-lightbox><img src="images/e5/vlan-ad-annuaire.jpg" alt="Annuaire : utilisateur castillo membre du groupe Techniciens" loading="lazy"></a><figcaption>Annuaire : utilisateur castillo membre du groupe Techniciens</figcaption></figure></div>
+      </section>
+    </article>
+    <aside class="proj-aside">
+      <div class="aside-card">
+        <h3>Fiche projet</h3>
+        <dl class="aside-facts"><dt>Type</dt><dd>Réalisation en cours de formation</dd><dt>Établissement</dt><dd>PSTB – Paris School of Technology &amp; Business</dd><dt>Période</dt><dd>Novembre – décembre 2026</dd><dt>Équipe</dt><dd>Binôme avec Veljko Pavlovic</dd><dt>Environnement</dt><dd>Cisco 1921, Catalyst 2960G, VMware Workstation Pro, Windows Server 2022, Windows 11 Pro</dd><dt>Outils</dt><dd>Cisco IOS, PuTTY, Gestionnaire de serveur, console AD</dd></dl>
+        <h4>Compétences</h4>
+        <ul class="tags tags-col"><li>Travailler en mode projet</li><li class="t-green">Mettre à disposition des utilisateurs un service informatique</li><li class="t-orange">Répondre aux incidents et aux demandes d’assistance et d’évolution</li></ul>
+        <h4>Documents</h4><a class="doc-btn" href="Documents/documentation-vlan-ad.pdf" target="_blank" rel="noopener"><span aria-hidden="true">PDF</span>Documentation technique</a>
+      </div>
+      <nav class="aside-toc" aria-label="Sommaire"><h4>Sommaire</h4><ol><li><a href="#contexte">Contexte</a></li><li><a href="#besoin">Expression du besoin</a></li><li><a href="#solution">Solution et mise en œuvre</a></li><li><a href="#resultats">Tests et résultats</a></li><li><a href="#limites">Limites et perspectives</a></li><li><a href="#competences">Compétences mobilisées</a></li><li><a href="#preuves">Preuves</a></li></ol></nav>
+    </aside>
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap"><nav class="proj-pager" aria-label="Autres réalisations"><a class="pager-prev" href="projet-reinitialisation.html"><small>← Réalisation précédente</small><strong>Réinitialisation d’usine d’un PC</strong></a><a class="pager-back" href="e5.html#formation">Toutes les réalisations</a><span></span></nav></div>
+</section>
+</main>
+<footer class="site-footer"><p>&copy; Diego Castillo – Portfolio BTS SIO 2027</p><p><a href="https://www.linkedin.com/in/diego-alberto-castillo-dc1997/" target="_blank" rel="noopener">LinkedIn</a></p></footer>
+<a class="totop" href="#top" aria-label="Retour en haut">↑</a>
+<script src="script.js"></script>
+</body>
+</html>
