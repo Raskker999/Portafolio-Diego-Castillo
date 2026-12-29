@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libération d’espace sur un NAS de sauvegarde saturé – Portfolio BTS SIO 2027</title>
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body id="top">
+<header class="site-header">
+<nav class="nav" aria-label="Navigation principale">
+<a class="brand" href="index.html">Portfolio BTS SIO <span>2027</span></a>
+<button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<ul class="menu">
+<li><a href="index.html">Accueil</a></li>
+<li><a href="entreprise.html">Entreprise</a></li>
+<li><a href="e5.html" aria-current="page">Épreuve E5</a></li>
+<li><a href="veille.html">Veille technologique</a></li>
+<li><a href="e6.html">Épreuve E6</a></li>
+</ul>
+</nav>
+</header>
+<div class="proj-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="e5.html">Épreuve E5</a> <span aria-hidden="true">›</span> <a href="e5.html#professionnel">Réalisations professionnelles</a></nav>
+    <span class="proj-kicker">Réalisation 06 · Décembre 2026</span>
+    <h1>Libération d’espace sur un NAS de sauvegarde saturé</h1>
+    <p>Inventaire de 15,5 millions de fichiers, suppression de doublons vérifiés par leur contenu et contrôle d’intégrité sur le NAS Synology de l’entreprise.</p>
+  </div>
+</div>
+<main>
+<section class="section">
+  <div class="wrap proj-layout">
+    <article class="proj-body">
+      <section class="proj-sec" id="contexte">
+        <h2><span class="proj-num">01</span>Contexte</h2>
+        <p>Bobochic Paris utilise un NAS Synology DS420+ (quatre disques de 4 To en RAID 5, 11,5 To utiles) pour conserver une sauvegarde de Google Workspace, une copie des Drives de l’entreprise, d’anciens dossiers Marketing et des archives.</p>
+        <p>En décembre 2026, le volume était occupé à 100 %. Il n’y avait plus assez d’espace pour enregistrer de nouvelles sauvegardes.</p>
+        <div class="gallery"><figure class="shot "><a href="images/e5/nas-photo.jpg" data-lightbox><img src="images/e5/nas-photo.jpg" alt="NAS Synology DS420+ de l’entreprise" loading="lazy"></a><figcaption>NAS Synology DS420+ de l’entreprise</figcaption></figure></div>
+      </section>
+      <section class="proj-sec" id="besoin">
+        <h2><span class="proj-num">02</span>Expression du besoin</h2>
+        <ul class="check-list">
+          <li>recenser l’ensemble des fichiers du NAS et identifier ce qui occupe l’espace ;</li>
+          <li>repérer ce qui peut être supprimé sans perdre d’information ;</li>
+          <li>libérer l’espace nécessaire à la création de nouvelles sauvegardes ;</li>
+          <li>ne rien supprimer sans l’accord préalable du CTO et du CFO, et garder une trace de chaque suppression.</li>
+        </ul>
+        <p>L’inventaire a montré que les mêmes données étaient stockées plusieurs fois.</p>
+        <div class="gallery" style="margin-bottom:22px"><figure class="shot "><a href="images/e5/nas-analyse-avant.png" data-lightbox><img src="images/e5/nas-analyse-avant.png" alt="Analyseur de stockage de DSM au 28/07/2026, avant le projet" loading="lazy"></a><figcaption>Analyseur de stockage de DSM au 28/07/2026, avant le projet</figcaption></figure></div>
+        <p>J’ai comparé six solutions :</p>
+        <div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Solution</th><th>Principal argument</th><th>Décision</th></tr></thead>
+          <tbody>
+            <tr class="is-chosen"><td>Vider les corbeilles</td><td>Simple, mais gain faible (1,16 Go)</td><td><span class="pill is-yes">Retenue</span></td></tr>
+            <tr class="is-chosen"><td>Doublons des dossiers Marketing</td><td>1 833 Go, copies identiques confirmées par MD5</td><td><span class="pill is-yes">Retenue</span></td></tr>
+            <tr class="is-chosen"><td>Doublons des Drives partagés dans trois dossiers</td><td>3 637 Go, copie de référence conservée</td><td><span class="pill is-yes">Retenue</span></td></tr>
+            <tr><td>Anciennes versions de la sauvegarde</td><td>Risque de corrompre la sauvegarde</td><td><span class="pill is-no">Non retenue</span></td></tr>
+            <tr><td>Doublons entre comptes personnels et Drives</td><td>Blocs déjà partagés sur le disque : gain quasi nul</td><td><span class="pill is-no">Non retenue</span></td></tr>
+            <tr><td>Doublons internes à la copie des Drives</td><td>Doublons apparemment volontaires (photos classées par produit)</td><td><span class="pill is-no">Non retenue</span></td></tr>
+          </tbody></table></div>
+      </section>
+      <section class="proj-sec" id="solution">
+        <h2><span class="proj-num">03</span>Solution et mise en œuvre</h2>
+        <p>La méthode retenue est la déduplication par vérification du contenu : un doublon n’est supprimé que si une copie strictement identique est conservée sur le NAS. L’intervention s’est déroulée en sept étapes :</p>
+        <ol class="steps"><li><strong>A – Vider les corbeilles</strong><p>25 369 fichiers et 9 312 dossiers supprimés après l’enregistrement de leur liste : 1,16 Go libéré.</p></li><li><strong>B – Vérifier les doublons des dossiers Marketing</strong><p>263 329 fichiers comparés à leur copie par empreinte MD5 ; 73 fichiers au contenu différent ont été conservés.</p></li><li><strong>C – Première vague de suppression</strong><p>Test sur 20 fichiers, puis suppression de 263 256 doublons, avec une empreinte recalculée juste avant chaque suppression : 1 833 Go libérés.</p></li><li><strong>D – Comparer les quatre emplacements</strong><p>Les Drives partagés de la sauvegarde servent de copie de référence ; le contenu des trois autres emplacements leur est comparé.</p></li><li><strong>E – Arrêter les synchronisations</strong><p>Services arrêtés dans DSM avant la seconde vague, pour qu’aucune suppression ne soit répercutée dans Google Drive.</p></li><li><strong>F – Seconde vague de suppression</strong><p>Comparaison octet par octet, contrôle MD5 et arrêt automatique en cas d’anomalie : 151 511 doublons supprimés, 3 637 Go libérés.</p></li><li><strong>G – Contrôler et documenter</strong><p>Contrôle des copies conservées et du RAID ; journaux et guides CSV indiquant où se trouve chaque copie.</p></li></ol>
+        <p><strong>Validation.</strong> Projet mené sous la supervision du CTO et du CFO. Après chaque analyse, j’ai établi un rapport présentant les fichiers proposés à la suppression. Une fois leur accord obtenu, j’ai lancé l’opération avec Claude Code.</p>
+        <p><strong>Utilisation de l’IA.</strong> J’ai travaillé avec l’assistant Claude Code, connecté au NAS en SSH : il a analysé les fichiers, puis écrit et exécuté les scripts. J’ai défini les règles, choisi les solutions à proposer et modifié les services dans DSM.</p>
+      </section>
+      <section class="proj-sec" id="resultats">
+        <h2><span class="proj-num">04</span>Tests et résultats</h2>
+        <div class="kpis"><div class="kpi"><span class="kpi-val">5,47 To</span><span class="kpi-lbl">d’espace libéré</span></div><div class="kpi"><span class="kpi-val">53 %</span><span class="kpi-lbl">d’occupation, contre 100 % avant</span></div><div class="kpi"><span class="kpi-val">414 767</span><span class="kpi-lbl">doublons supprimés</span></div><div class="kpi"><span class="kpi-val">0</span><span class="kpi-lbl">copie manquante après contrôle</span></div></div>
+        <div class="gallery"><figure class="shot "><a href="images/e5/nas-occupation.png" data-lightbox><img src="images/e5/nas-occupation.png" alt="Occupation du volume : 100 % avant, 84 % après la première vague, 53 % après la seconde" loading="lazy"></a><figcaption>Occupation du volume avant et après chaque vague de suppression</figcaption></figure></div>
+        <div class="gallery g2"><figure class="shot "><a href="images/e5/nas-volume-apres.png" data-lightbox><img src="images/e5/nas-volume-apres.png" alt="État du volume après l’intervention" loading="lazy"></a><figcaption>État du volume après l’intervention</figcaption></figure><figure class="shot "><a href="images/e5/nas-disques.png" data-lightbox><img src="images/e5/nas-disques.png" alt="État des quatre disques après l’intervention" loading="lazy"></a><figcaption>État des quatre disques après l’intervention</figcaption></figure></div>
+        <p style="margin-top:12px;font-size:.88rem;color:var(--muted)">Captures de DSM recadrées. DSM affiche des unités binaires : 10,5 To correspondent à 11,5 To décimaux.</p>
+        <p style="margin-top:20px"><strong>Tests.</strong> Les 263 256 copies de la première vague et les 121 988 copies conservées de la seconde ont toutes été retrouvées. 278 copies relues après la seconde vague étaient intactes. Une boîte mail de test a été exportée depuis la sauvegarde : 452 messages sur 452, ouverture validée dans Thunderbird.</p>
+        <p><strong>Incidents résolus.</strong> Cinq difficultés ont été documentées avec leur symptôme, leur cause et leur solution, par exemple :</p>
+        <ul class="check-list is-arrow">
+          <li>31 millions de fichiers recensés au lieu de 15,5 : Container Manager présentait les mêmes partages à un second endroit, ce chemin a été exclu ;</li>
+          <li>taille affichée différente de l’espace réellement occupé : les blocs du disque ont été analysés avant de choisir les fichiers à supprimer ;</li>
+          <li>38 copies signalées manquantes : une tabulation dans le nom des fichiers faussait la recherche, le contrôle MD5 a confirmé leur présence.</li>
+        </ul>
+      </section>
+      <section class="proj-sec" id="limites">
+        <h2><span class="proj-num">05</span>Bilan et perspectives</h2>
+        <ul class="check-list is-arrow">
+          <li>Le NAS dispose de 5,51 To libres pour accueillir de nouvelles sauvegardes.</li>
+          <li>Suite prévue en janvier 2027 : réorganisation du NAS et définition de la nouvelle stratégie de sauvegarde, en lien avec le DPO.</li>
+          <li>Autres pistes : nombre de versions limité, alerte à 80 % d’occupation et contrôle régulier des doublons.</li>
+        </ul>
+      </section>
+      <section class="proj-sec" id="competences">
+        <h2><span class="proj-num">06</span>Compétences mobilisées</h2>
+        <ul class="comp-list"><li><strong>Gérer le patrimoine informatique</strong><span>Recensement des données du NAS et libération de la capacité de stockage.</span></li><li><strong>Répondre aux incidents et aux demandes d’assistance et d’évolution</strong><span>Diagnostic de la saturation du volume, traitement et vérification.</span></li><li><strong>Travailler en mode projet</strong><span>Comparaison de six solutions, rapports et validation par le CTO et le CFO, suivi des indicateurs et documentation.</span></li></ul>
+      </section>
+      <section class="proj-sec" id="preuves">
+        <h2><span class="proj-num">07</span>Preuves</h2>
+        <div class="doc-preview">
+          <div><strong>Documentation technique – Libération d’espace sur le NAS</strong><span>9 pages · version 1.2 · captures avant et après</span></div>
+          <a class="btn-blue" href="Documents/documentation-nas.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a>
+        </div>
+      </section>
+    </article>
+    <aside class="proj-aside">
+      <div class="aside-card">
+        <h3>Fiche projet</h3>
+        <dl class="aside-facts"><dt>Type</dt><dd>Réalisation en milieu professionnel</dd><dt>Entreprise</dt><dd>Bobochic Paris</dd><dt>Période</dt><dd>10 – 29 décembre 2026</dd><dt>Environnement</dt><dd>Synology DS420+ (DSM 7), RAID 5, Btrfs, SSH, Python 3</dd><dt>Validation</dt><dd>CTO et CFO</dd><dt>Outil d’assistance</dt><dd>Claude Code (IA)</dd><dt>Livrable</dt><dd>Documentation technique de 9 pages (v1.2)</dd></dl>
+        <h4>Compétences</h4>
+        <ul class="tags tags-col"><li class="">Gérer le patrimoine informatique</li><li class="t-orange">Répondre aux incidents et aux demandes d’assistance et d’évolution</li><li class="">Travailler en mode projet</li></ul>
+        <h4>Documents</h4><a class="doc-btn" href="Documents/documentation-nas.pdf" target="_blank" rel="noopener"><span aria-hidden="true">PDF</span>Documentation technique complète</a>
+      </div>
+      <nav class="aside-toc" aria-label="Sommaire"><h4>Sommaire</h4><ol><li><a href="#contexte">Contexte</a></li><li><a href="#besoin">Expression du besoin</a></li><li><a href="#solution">Solution et mise en œuvre</a></li><li><a href="#resultats">Tests et résultats</a></li><li><a href="#limites">Bilan et perspectives</a></li><li><a href="#competences">Compétences mobilisées</a></li><li><a href="#preuves">Preuves</a></li></ol></nav>
+    </aside>
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap"><nav class="proj-pager" aria-label="Autres réalisations"><a class="pager-prev" href="projet-reinitialisation.html"><small>← Réalisation précédente</small><strong>Réinitialisation d’usine d’un PC</strong></a><a class="pager-back" href="e5.html#professionnel">Toutes les réalisations</a><a class="pager-next" href="projet-vlan-ad.html"><small>Réalisation suivante →</small><strong>VLAN, inter-VLAN et Active Directory</strong></a></nav></div>
+</section>
+</main>
+<footer class="site-footer"><p>&copy; Diego Castillo – Portfolio BTS SIO 2027</p><p><a href="https://www.linkedin.com/in/diego-alberto-castillo-dc1997/" target="_blank" rel="noopener">LinkedIn</a></p></footer>
+<a class="totop" href="#top" aria-label="Retour en haut">↑</a>
+<script src="script.js"></script>
+</body>
+</html>
