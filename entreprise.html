@@ -31,16 +31,18 @@
 <main>
 <section class="section">
   <div class="wrap ent-story">
-    <div class="ent-row">
-      <div class="ent-text">
+    <div class="ent-row ent-row-stack">
+      <div class="ent-text" style="max-width:none">
         <span class="eyebrow">L’entreprise</span>
         <h2 class="ent-title">Une marque de mobilier née sur internet</h2>
         <p><strong>Bobochic Paris</strong> est une marque française de meubles contemporains et d’accessoires de décoration. Elle a été lancée en 2015 par <strong>Sébastien Réa</strong> et <strong>Emmanuel Mendes</strong> avec un apport de départ de 6&nbsp;000&nbsp;€, sans levée de fonds ni investisseur extérieur. D’abord 100&nbsp;% digitale, la marque s’est fait connaître par un style audacieux et une communication décalée, jusqu’à devenir un acteur reconnu du mobilier en ligne en France.</p>
         <p>Exploitée par la société <strong>NEGOMARKETS</strong>, dont le siège est installé à Vincennes, l’entreprise a réalisé un chiffre d’affaires de 39,7&nbsp;M€ en 2022. Elle a également testé la vente physique avec des boutiques éphémères à Paris, à Lille et à Levallois-Perret.</p>
       </div>
       <figure class="ent-photo">
-        <img src="images/bobochic-boutique.jpg" alt="Boutique Bobochic Paris : vitrine avec l’enseigne et un salon meublé" loading="lazy">
-        <figcaption>Une boutique éphémère Bobochic Paris</figcaption>
+        <video id="boutique-video" muted loop playsinline preload="metadata" poster="images/boutique-poster.jpg" style="display:block;width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow)" aria-label="Visite vidéo de la boutique Bobochic Paris de Beaugrenelle">
+          <source src="videos/boutique.mp4" type="video/mp4">
+        </video>
+        <figcaption>La boutique Bobochic Paris de Beaugrenelle</figcaption>
       </figure>
     </div>
 
@@ -99,5 +101,12 @@
 <footer class="site-footer"><p>&copy; Diego Castillo – Portfolio BTS SIO 2027</p><p><a href="https://www.linkedin.com/in/diego-alberto-castillo-dc1997/" target="_blank" rel="noopener">LinkedIn</a></p></footer>
 <a class="totop" href="#top" aria-label="Retour en haut">↑</a>
 <script src="script.js"></script>
+<script>
+// Lecture de la vidéo de la boutique uniquement lorsqu’elle est visible à l’écran
+(function(){var v=document.getElementById('boutique-video');if(!v)return;
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.setAttribute('controls','');return;}
+if(!('IntersectionObserver' in window)){v.autoplay=true;v.play();return;}
+new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var p=v.play();if(p)p.catch(function(){});}else{v.pause();}});},{threshold:0.35}).observe(v);})();
+</script>
 </body>
 </html>
